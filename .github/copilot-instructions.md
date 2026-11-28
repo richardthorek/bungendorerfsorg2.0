@@ -187,7 +187,7 @@ The as-built spec is `docs/current_state/ui-redesign.md`; skim it before reworki
 
 ### JavaScript
 
-- ES6+, no transpile step → write code that runs in evergreen browsers (Node 18+ for tests).
+- ES6+, no transpile step → write code that runs in evergreen browsers (Node 22+ for tests).
 - **Always sanitise:** every `innerHTML =` or `insertAdjacentHTML` goes through `DOMPurify.sanitize(...)`. Tests in `__tests__/` should assert this for new helpers.
 - **Always validate at boundaries:** server-side input validation in the Azure Functions (`api/contact/index.js` is the reference); never trust the client.
 - **Fetch API** for HTTP. Wrap network errors with `error-handler.js` so the user sees a useful message.

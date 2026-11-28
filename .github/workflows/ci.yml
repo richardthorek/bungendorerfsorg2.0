@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
@@ -70,6 +70,19 @@ jobs:
       # instead; the unfiltered report above still shows everything.
       - name: Security audit (fail on moderate or higher)
         run: npm audit --omit=dev --audit-level=moderate
+
+      # Advisory for now: the API's production tree has three moderate
+      # @opentelemetry/instrumentation-http findings (GHSA-3v2p-hm54-8qcq) with
+      # no non-breaking fix. continue-on-error keeps the report visible without
+      # blocking the deploy job, which only runs when CI succeeds. Make this
+      # blocking again once the owner has decided on the override or accepted
+      # risk (see docs/maintenance/2026-11-monthly-check.md).
+      - name: Security audit API (fail on moderate or higher)
+        continue-on-error: true
+        working-directory: api
+        run: |
+          npm ci --omit=dev
+          npm audit --omit=dev --audit-level=moderate
 
       - name: Check for outdated dependencies
         if: always()

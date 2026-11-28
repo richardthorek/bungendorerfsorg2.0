@@ -127,7 +127,10 @@
     <header id="siteHeader">
       <nav id="mainNav">
         <div class="nav-brand">
-          <img src="/Images/logo.png" alt="Bungendore Rural Fire Brigade Logo" id="navLogo" />
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/Images/logo.png" />
+            <img src="/Images/logo-dark.png" alt="Bungendore Rural Fire Brigade Logo" id="navLogo" />
+          </picture>
           <span class="nav-brand__text">
             <span class="nav-brand__name">Bungendore Rural Fire Brigade</span>
             <span class="nav-brand__tag">NSW Rural Fire Service &middot; Volunteer Brigade</span>
