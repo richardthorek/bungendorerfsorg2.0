@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
@@ -70,6 +70,14 @@ jobs:
       # instead; the unfiltered report above still shows everything.
       - name: Security audit (fail on moderate or higher)
         run: npm audit --omit=dev --audit-level=moderate
+
+      # Blocking gate for the API's production dependencies, mirroring the
+      # weekly audit in weekly-audit.yml. Same moderate+ threshold as above.
+      - name: Security audit API (fail on moderate or higher)
+        working-directory: api
+        run: |
+          npm ci --omit=dev
+          npm audit --omit=dev --audit-level=moderate
 
       - name: Check for outdated dependencies
         if: always()
