@@ -146,13 +146,17 @@ These three sub-tasks need a browser/CI environment that this analysis pass does
 
 ### 6.1 Lighthouse — production home page (https://www.bungendorerfs.org)
 
+**Local run, 2026-11-28 — local static serve (`node server.js` on localhost:3000, no API secrets), NOT the deployed site, NOT comparable to production.** Lighthouse 13.6.0, headless Chromium, `--no-sandbox`, categories performance/accessibility/best-practices/seo. The API calls fail in this run, so the page is measured without live data. The production run is still owed.
+
 | Category | Score | LCP | CLS | TBT |
 |----------|------:|----:|----:|----:|
-| Performance (mobile) | _TBD_ | _TBD_ s | _TBD_ | _TBD_ ms |
-| Performance (desktop) | _TBD_ | _TBD_ s | _TBD_ | _TBD_ ms |
-| Accessibility | _TBD_ | — | — | — |
-| Best Practices | _TBD_ | — | — | — |
-| SEO | _TBD_ | — | — | — |
+| Performance (mobile, local) | 68 | 7.2 s | 0 | 300 ms |
+| Performance (desktop, local) | 95 | 1.5 s | 0.018 | 0 ms |
+| Accessibility (local, mobile preset) | 96 | — | — | — |
+| Best Practices (local, mobile preset) | 73 | — | — | — |
+| SEO (local, mobile preset) | 91 | — | — | — |
+
+Accessibility on the desktop preset was 93. The mobile LCP is from Lighthouse's simulated throttling in a sandbox and should not be read as a real-device figure.
 
 Targets after Phase 7: Performance ≥ 90 mobile · LCP ≤ 2.5 s · CLS ≤ 0.05 · Accessibility ≥ 95.
 

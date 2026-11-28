@@ -41,9 +41,14 @@ worth doing, file a fresh scoped issue:
 - `main.css` is ~27% under baseline (53.1 KB) vs the 30% target; a second dead-CSS
   sweep took it there. The last ~2 KB needs markup/JS changes, not CSS deletion —
   see the note in [`docs/CSS_OPTIMIZATION.md`](docs/CSS_OPTIMIZATION.md).
-- Lighthouse never run against the deployed home page (Perf ≥ 90 mobile,
-  A11y ≥ 95, LCP ≤ 2.5 s, CLS ≤ 0.05) — [`docs/current_state/ui-baseline.md`](docs/current_state/ui-baseline.md) §6 still `_TBD_`.
-- axe-core scan never run (needs a browser/CI). A static WCAG AA contrast audit
+- Lighthouse not yet run against the deployed home page (Perf ≥ 90 mobile,
+  A11y ≥ 95, LCP ≤ 2.5 s, CLS ≤ 0.05). A local run against a static serve on
+  2026-11-28 is recorded in [`docs/current_state/ui-baseline.md`](docs/current_state/ui-baseline.md) §6
+  (not comparable to production); the production run is still owed.
+- axe-core scan: `.github/workflows/ci.yml` has an "Accessibility audit (axe-core, advisory)"
+  step (`npm run test:a11y`) with `continue-on-error: true`, so it reports but never blocks
+  CI. The workflow file records no results, so the scan's actual findings are not
+  confirmed here and must be read from the CI run logs. A static WCAG AA contrast audit
   _was_ done and its failures fixed (muted-text token, dark-mode link colour,
   small red CTA/kicker text).
 - 1920 px screenshot missing (360/768/1280 committed); no before/after diff.
@@ -53,6 +58,15 @@ current DOM): [`docs/current_state/ui-baseline.md`](docs/current_state/ui-baseli
 [`docs/current_state/ui-redesign.md`](docs/current_state/ui-redesign.md).
 
 ---
+
+## Maintenance status — 2026-11
+
+- **Root `npm audit` gate failure on `main`** (`npm audit --omit=dev --audit-level=moderate`
+  failed on `body-parser` and `qs` advisories). **Fixed on branch
+  `claude/optimistic-archimedes-evii81`, pending review** (not merged). Details in
+  [`docs/maintenance/2026-11-monthly-check.md`](docs/maintenance/2026-11-monthly-check.md).
+- **Dependabot PRs #133 (follow-redirects) and #134 (msal-node in `/api`)** are superseded by
+  this branch's changes. Owner to close or merge them after this lands. Not merged by this branch.
 
 ## Outstanding — owner action
 
@@ -83,7 +97,7 @@ is left is manual teardown / config only the owner can do:
 | CI (lint + test + audit)                                                                                                                                      | Done                                                                                                                                                                        | `.github/workflows/ci.yml`                                                                                                                                                                                               |
 | Calendar migration off Microsoft Graph to static content files                                                                                                | Done                                                                                                                                                                        | `public/Content/communityEvents.json`, `trainingSchedule.json`; see README § Editing site content                                                                                                                        |
 | WEBSITE_ROADMAP Workstream 7 — new external feeds (BOM Fire Weather Warning, BOM wind/temp/humidity, BOM rain radar, TfNSW traffic hazards)                   | Backend done; TfNSW pending an API key (owner action); frontend kept minimal (text/image, no redesign). DEA satellite hotspots dropped — confusing for the general public   | `docs/WEBSITE_ROADMAP.md` §3; `api/shared/externalFeeds.js`, `api/{fire-weather-warning,wind-observations,traffic-hazards}/`                                                                                             |
-| Website Roadmap "Bet 2" — PWA + offline last-known-good (`public/sw.js`, localStorage last-known-good fallback in `emergency-data.js`, manifest completeness) | Done — service worker's real browser install/fetch lifecycle not yet manually verified (no browser available in dev sandbox)                                                | [`docs/WEBSITE_ROADMAP.md`](docs/WEBSITE_ROADMAP.md) §4                                                                                                                                                                  |
+| Website Roadmap "Bet 2" — PWA + offline last-known-good (`public/sw.js`, localStorage last-known-good fallback in `emergency-data.js`, manifest completeness) | Done — install/activate, caches under `bungendore-rfs-shell-v3`, and offline reload of the app shell verified headlessly (Chromium via Playwright) against a local static serve on 2026-11-28. Not verified on the deployed SWA or on real devices                                                | [`docs/WEBSITE_ROADMAP.md`](docs/WEBSITE_ROADMAP.md) §4                                                                                                                                                                  |
 | Error pipeline: App Insights exception / CI failure on `main` -> GitHub issue -> Claude auto-diagnosis -> draft PR (never auto-merges)                        | Code-complete, not yet deployed — needs `infra/modules/error-relay.bicep` deployed by hand (owner action, secrets required) and `CLAUDE_CODE_OAUTH_TOKEN` repo secret added | `infra/README.md` § "Error relay", `.github/workflows/{auto-diagnose,auto-diagnose-retry,create-issue-on-failure}.yml`; adapted from `richardthorek/Station-Manager`'s `docs/wiki/developer/error-pipeline-blueprint.md` |
 
 ---
@@ -105,7 +119,7 @@ enquirer.
 | `api/contact` + `server.js` rewritten to send via ACS, SharePoint/Teams/Logic App dropped                                             | Done — merged (#90)                    |
 | ACS Email domain `notify.bungendorerfs.org` created, DNS added, verified + linked to `stationkit-comm`                                | Done                                   |
 | SWA app settings + `formHandler` Logic App disabled + deploy verified                                                                 | Done                                   |
-| Delete the disabled `formHandler` Logic App + `office365` / `office365-1` / `sharepointonline` / `teams` connections                  | Pending — after a few days' confidence |
+| Delete the disabled `formHandler` Logic App + `office365` / `office365-1` / `sharepointonline` / `teams` connections                  | Pending — owner action, overdue (was "after a few days' confidence"; flagged 2026-11) |
 | Historical enquiries imported from the SharePoint export (7 rows) and marked resolved; metadata (dates, contacts, assignee) preserved | Done                                   |
 
 ---
