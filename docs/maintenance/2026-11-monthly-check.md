@@ -19,7 +19,10 @@ On this branch the root audit passes: `npm audit --omit=dev --audit-level=modera
 - Node 22 for the API runtime (`apiRuntime` pin in the SWA platform settings).
 - Docs: `master_plan.md` reconciled (axe-core step is advisory, service worker lifecycle verified locally, maintenance status added) and the Lighthouse local baseline in `docs/current_state/ui-baseline.md` section 6.
 
-Note for the reviewer: when this check was made, the working tree's `.github/workflows/ci.yml` still set `node-version: '20'` for the lint job, and had no separate `/api` audit step. Confirm those CI changes are in the commit before merging, or the "Node 22" and "CI api audit" items above are not true of the merged state.
+Open items before merge:
+
+- The new `/api` audit step is advisory (`continue-on-error`). Its three moderate `@opentelemetry/instrumentation-http` findings have no non-breaking fix. Making it blocking again needs the owner to choose an override tested in staging, or a recorded accepted-risk note.
+- CI and the weekly audit now run Node 22, and the `/api` audit step is in `ci.yml`.
 
 ## Verified locally (2026-11-28)
 

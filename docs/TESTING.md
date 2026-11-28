@@ -267,7 +267,7 @@ DOM glue or third-party wrappers.
 ### GitHub Actions Workflow
 
 `.github/workflows/ci.yml` runs on every push to `main` / `copilot/**` and every
-PR into `main`. On Node 20 it runs, in order:
+PR into `main`. On Node 22 it runs, in order:
 
 1. `npm ci`
 2. `npm run lint` (ESLint — blocking)

@@ -62,9 +62,11 @@ current DOM): [`docs/current_state/ui-baseline.md`](docs/current_state/ui-baseli
 ## Maintenance status — 2026-11
 
 - **Root `npm audit` gate failure on `main`** (`npm audit --omit=dev --audit-level=moderate`
-  failed on `body-parser` and `qs` advisories). **Fixed on branch
-  `claude/optimistic-archimedes-evii81`, pending review** (not merged). Details in
-  [`docs/maintenance/2026-11-monthly-check.md`](docs/maintenance/2026-11-monthly-check.md).
+  failed on `body-parser`, `qs`, `fast-xml-parser` and `follow-redirects` advisories).
+  Fixed in the root tree by in-range updates on branch `claude/optimistic-archimedes-evii81`
+  (pending review; not merged at time of writing). The `/api` audit step is advisory: three
+  moderate `@opentelemetry/instrumentation-http` findings remain, pending an owner decision.
+  Details in [`docs/maintenance/2026-11-monthly-check.md`](docs/maintenance/2026-11-monthly-check.md).
 - **Dependabot PRs #133 (follow-redirects) and #134 (msal-node in `/api`)** are superseded by
   this branch's changes. Owner to close or merge them after this lands. Not merged by this branch.
 
